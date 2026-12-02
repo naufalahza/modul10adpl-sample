@@ -26,7 +26,7 @@ public class UserController {
 	public List<User> getAll() { return service.getAllUsers(); }
 
 	@GetMapping("/{id}")
-	public ResponseEntity<User> getById(@PathVariable Long id) {
+	public ResponseEntity<User> getById(@PathVariable("id") Long id) {
 		return service.getUserById(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
 	}
 
@@ -36,25 +36,25 @@ public class UserController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<User> update(@PathVariable Long id, @RequestBody User details) {
+	public ResponseEntity<User> update(@PathVariable("id") Long id, @RequestBody User details) {
 		User updated = service.updateUser(id, details);
 		return updated != null ? ResponseEntity.ok(updated) : ResponseEntity.notFound().build();
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> delete(@PathVariable Long id) {
+	public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
 		return service.deleteUser(id) ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
 	}
 
 	// Produk milik user
 	@GetMapping("/{id}/products")
-	public ResponseEntity<List<Product>> getProducts(@PathVariable Long id) {
+	public ResponseEntity<List<Product>> getProducts(@PathVariable("id") Long id) {
 		return service.getUserById(id).map(u -> ResponseEntity.ok(u.getProducts()))
 				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 
 	@PostMapping("/{id}/products")
-	public ResponseEntity<Product> addProduct(@PathVariable Long id, @RequestBody Product product) {
+	public ResponseEntity<Product> addProduct(@PathVariable("id") Long id, @RequestBody Product product) {
 		Product saved = productService.saveProductForUser(id, product);
 		return saved != null ? ResponseEntity.status(HttpStatus.CREATED).body(saved)
 				: ResponseEntity.notFound().build();
