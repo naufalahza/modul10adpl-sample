@@ -1,0 +1,69 @@
+Asumsi: aplikasi berjalan di localhost:8080. Di PowerShell, ganti curl.exe dengan curl.exe.exe. Di CMD, gunakan tanda kutip
+  ganda dengan escape \".
+
+  User
+    # Buat user
+    
+curl.exe -X POST http://localhost:8080/users -H "Content-Type: application/json" -d '{\"nama\":"Budi\","email":"budi@mail.com"}'
+
+    # Lihat semua user
+    curl.exe http://localhost:8080/users
+
+    # Lihat user by id
+    curl.exe http://localhost:8080/users/1
+
+    # Update user
+curl.exe -X PUT http://localhost:8080/users/1 -H "Content-Type: application/json" -d '{"nama":"Budi Santoso","email":"budi.s@mail.com"}'
+
+    # Hapus user (ikut menghapus produknya)
+    curl.exe -X DELETE http://localhost:8080/users/1
+
+  Produk milik user
+    # Tambah produk ke user 1
+    curl.exe -X POST http://localhost:8080/users/1/products -H "Content-Type: application/json" -d '{\"name\":\"Laptop\",\"price\":10000000}'
+
+    # Lihat produk milik user 1
+    curl.exe http://localhost:8080/users/1/products
+
+  Product
+    # Buat produk dengan user
+    curl.exe -X POST http://localhost:8080/products -H "Content-Type: application/json" -d
+    '{"name":"Mouse","price":150000,"user":{"id":1}}'
+
+    # Buat produk tanpa user
+    curl.exe -X POST http://localhost:8080/products -H "Content-Type: application/json" -d
+    '{"name":"Keyboard","price":300000}'
+
+    # Lihat semua produk
+    curl.exe http://localhost:8080/products
+
+    # Lihat produk by id
+    curl.exe http://localhost:8080/products/1
+
+    # Update produk (ganti pemilik ke user 2)
+    curl.exe -X PUT http://localhost:8080/products/1 -H "Content-Type: application/json" -d '{"name":"Mouse
+    Gaming","price":250000,"user":{"id":2}}'
+
+    # Hapus produk
+    curl.exe -X DELETE http://localhost:8080/products/1
+
+  Kasus error
+
+    # 404: user tidak ada
+    curl.exe -i http://localhost:8080/users/999
+
+    # 404: tambah produk ke user yang tidak ada
+    curl.exe -i -X POST http://localhost:8080/users/999/products -H "Content-Type: application/json" -d
+    '{"name":"X","price":1}'
+
+    # 400: produk dengan user yang tidak ada
+    curl.exe -i -X POST http://localhost:8080/products -H "Content-Type: application/json" -d
+    '{"name":"X","price":1,"user":{"id":999}}'
+
+  Urutan yang disarankan: buat user dulu (POST /users), lalu produk, baru jalankan GET, PUT, dan DELETE.
+
+  Contoh versi PowerShell:
+
+    curl.exe -X POST http://localhost:8080/users -H "Content-Type: application/json" -d
+    "{\"nama\":\"Budi\",\"email\":\"budi@mail.com\"}"
+	
