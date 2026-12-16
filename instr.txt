@@ -67,3 +67,5 @@ curl.exe -X PUT http://localhost:8080/users/1 -H "Content-Type: application/json
     curl.exe -X POST http://localhost:8080/users -H "Content-Type: application/json" -d
     "{\"nama\":\"Budi\",\"email\":\"budi@mail.com\"}"
 	
+	
+ curl.exe -X POST http://localhost:8080/users/1/products -H "Content-Type: application/json" -d "{\"name\":\"Laptop\",\"price\":10000000}"
